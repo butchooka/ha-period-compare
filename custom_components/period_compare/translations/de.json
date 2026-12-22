@@ -1,0 +1,1184 @@
+{
+  "title": "Zeitraumvergleich",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Quelle auswählen",
+        "description": "Berechnet Summen, Vergleiche und eine Prognose aus der Langzeitstatistik einer Quelle. Die Quelle selbst wird nicht verändert.",
+        "data": {
+          "statistic_id": "Quelle",
+          "name": "Name"
+        },
+        "data_description": {
+          "statistic_id": "Jeder Sensor mit Langzeitstatistik ist möglich, zum Beispiel ein Energiezähler oder eine Temperatur.",
+          "name": "Wird Teil aller Entitäts-IDs. Leer lassen, um den Namen der Quelle zu verwenden."
+        }
+      },
+      "periods": {
+        "title": "Zeiträume und Vergleiche",
+        "description": "**{source}**\n\n- Art: {kind}\n- Aktueller Wert: {current}\n- Daten seit: {data_since}\n- Letzter Monat: {last_month}",
+        "data": {
+          "periods": "Zeiträume",
+          "comparisons": "Vergleichen mit",
+          "outputs": "Sensoren je Vergleich"
+        },
+        "data_description": {
+          "periods": "Jeder ausgewählte Zeitraum wird ein Sensor.",
+          "comparisons": "Laufende Zeiträume werden bis zum selben Tag und zur selben Stunde verglichen. Bei Jahren ist die Vorperiode das Vorjahr.",
+          "outputs": "Gilt für alle ausgewählten Vergleiche."
+        }
+      },
+      "extras": {
+        "title": "Prognose und Ergänzungen",
+        "description": "Alles hier ist optional.",
+        "data": {
+          "forecast": "Prognose für laufende Zeiträume",
+          "changes": "Änderungen an der Anlage, zum Beispiel neue Solarmodule",
+          "extras": "Zusätzliche Sensoren"
+        },
+        "data_description": {
+          "forecast": "Braucht Daten für denselben Zeitraum im Vorjahr. Ohne sie gibt es keine Prognose.",
+          "changes": "Die Prognose behandelt die Zeit vor und nach diesem Datum getrennt.",
+          "extras": "Das Datum eines höchsten oder niedrigsten Werts steht als Attribut bereit."
+        },
+        "sections": {
+          "billing_year": {
+            "name": "Abrechnungsjahr",
+            "description": "Erster Tag des Abrechnungsjahres, zum Beispiel beim Stromvertrag.",
+            "data": {
+              "month": "Monat",
+              "day": "Tag"
+            }
+          },
+          "price": {
+            "name": "Preis",
+            "description": "Ergänzt den Geldwert jedes Zeitraums.",
+            "data": {
+              "mode": "Preis",
+              "fixed": "Fester Preis",
+              "entity": "Preis-Entität"
+            },
+            "data_description": {
+              "entity": "Hat die Entität eine Langzeitstatistik, zählt für jede Stunde der damalige Preis. Sonst gilt der aktuelle Preis für alles."
+            }
+          },
+          "targets": {
+            "name": "Zielwerte",
+            "description": "Ergänzt einen Sensor, der die Zielerreichung zeigt. Ohne Eintrag gibt es kein Ziel.",
+            "data": {
+              "today": "Heute",
+              "yesterday": "Gestern",
+              "week_to_date": "Diese Woche",
+              "last_week": "Letzte Woche",
+              "month_to_date": "Dieser Monat",
+              "last_month": "Letzter Monat",
+              "quarter_to_date": "Dieses Quartal",
+              "last_quarter": "Letztes Quartal",
+              "year_to_date": "Dieses Jahr",
+              "last_year": "Letztes Jahr",
+              "billing_year_to_date": "Dieses Abrechnungsjahr",
+              "last_billing_year": "Letztes Abrechnungsjahr",
+              "last_7_days": "Letzte 7 Tage",
+              "last_30_days": "Letzte 30 Tage",
+              "last_365_days": "Letzte 365 Tage"
+            }
+          }
+        }
+      },
+      "preview": {
+        "title": "Ergebnis prüfen",
+        "description": "Diese {count} Sensoren werden angelegt:\n\n| Sensor | Wert |\n|---|---:|\n{table}"
+      },
+      "reconfigure": {
+        "title": "Andere Quelle auswählen",
+        "description": "**{name}** behält Einstellungen und Entitäts-IDs, nur die Quelle wechselt.",
+        "data": {
+          "statistic_id": "Quelle"
+        }
+      }
+    },
+    "error": {
+      "no_source": "Eine Quelle auswählen.",
+      "no_statistic": "Diese Quelle hat noch keine Langzeitstatistik. Neue Sensoren bekommen sie nach etwa einer Stunde.",
+      "unsupported_statistic": "Diese Statistik hat weder Summe noch Mittelwert, zum Beispiel eine Windrichtung.",
+      "other_kind": "Die neue Quelle hat eine andere Art. Zähler und Messwerte können sich nicht gegenseitig ersetzen.",
+      "no_periods": "Mindestens einen Zeitraum auswählen.",
+      "no_price": "Einen Preis eingeben oder eine Preis-Entität auswählen."
+    },
+    "abort": {
+      "already_configured": "Diese Quelle ist bereits eingerichtet. Ihre Optionen lassen sich ändern."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zeiträume und Vergleiche",
+        "description": "**{source}**\n\n- Art: {kind}\n- Aktueller Wert: {current}\n- Daten seit: {data_since}\n- Letzter Monat: {last_month}",
+        "data": {
+          "periods": "Zeiträume",
+          "comparisons": "Vergleichen mit",
+          "outputs": "Sensoren je Vergleich"
+        },
+        "data_description": {
+          "periods": "Jeder ausgewählte Zeitraum wird ein Sensor.",
+          "comparisons": "Laufende Zeiträume werden bis zum selben Tag und zur selben Stunde verglichen. Bei Jahren ist die Vorperiode das Vorjahr.",
+          "outputs": "Gilt für alle ausgewählten Vergleiche."
+        }
+      },
+      "extras": {
+        "title": "Prognose und Ergänzungen",
+        "description": "Alles hier ist optional.",
+        "data": {
+          "forecast": "Prognose für laufende Zeiträume",
+          "changes": "Änderungen an der Anlage, zum Beispiel neue Solarmodule",
+          "extras": "Zusätzliche Sensoren"
+        },
+        "data_description": {
+          "forecast": "Braucht Daten für denselben Zeitraum im Vorjahr. Ohne sie gibt es keine Prognose.",
+          "changes": "Die Prognose behandelt die Zeit vor und nach diesem Datum getrennt.",
+          "extras": "Das Datum eines höchsten oder niedrigsten Werts steht als Attribut bereit."
+        },
+        "sections": {
+          "billing_year": {
+            "name": "Abrechnungsjahr",
+            "description": "Erster Tag des Abrechnungsjahres, zum Beispiel beim Stromvertrag.",
+            "data": {
+              "month": "Monat",
+              "day": "Tag"
+            }
+          },
+          "price": {
+            "name": "Preis",
+            "description": "Ergänzt den Geldwert jedes Zeitraums.",
+            "data": {
+              "mode": "Preis",
+              "fixed": "Fester Preis",
+              "entity": "Preis-Entität"
+            },
+            "data_description": {
+              "entity": "Hat die Entität eine Langzeitstatistik, zählt für jede Stunde der damalige Preis. Sonst gilt der aktuelle Preis für alles."
+            }
+          },
+          "targets": {
+            "name": "Zielwerte",
+            "description": "Ergänzt einen Sensor, der die Zielerreichung zeigt. Ohne Eintrag gibt es kein Ziel.",
+            "data": {
+              "today": "Heute",
+              "yesterday": "Gestern",
+              "week_to_date": "Diese Woche",
+              "last_week": "Letzte Woche",
+              "month_to_date": "Dieser Monat",
+              "last_month": "Letzter Monat",
+              "quarter_to_date": "Dieses Quartal",
+              "last_quarter": "Letztes Quartal",
+              "year_to_date": "Dieses Jahr",
+              "last_year": "Letztes Jahr",
+              "billing_year_to_date": "Dieses Abrechnungsjahr",
+              "last_billing_year": "Letztes Abrechnungsjahr",
+              "last_7_days": "Letzte 7 Tage",
+              "last_30_days": "Letzte 30 Tage",
+              "last_365_days": "Letzte 365 Tage"
+            }
+          }
+        }
+      },
+      "preview": {
+        "title": "Ergebnis prüfen",
+        "description": "Diese {count} Sensoren werden angelegt:\n\n| Sensor | Wert |\n|---|---:|\n{table}"
+      }
+    },
+    "error": {
+      "no_periods": "Mindestens einen Zeitraum auswählen.",
+      "no_price": "Einen Preis eingeben oder eine Preis-Entität auswählen."
+    },
+    "abort": {
+      "source_missing": "Die Quelle hat keine nutzbare Statistik mehr. Über „Neu konfigurieren“ lässt sich eine andere auswählen."
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "sum": "Zähler, die Änderungen werden addiert",
+        "mean": "Messwert, der Mittelwert wird berechnet"
+      }
+    },
+    "period": {
+      "options": {
+        "today": "Heute",
+        "yesterday": "Gestern",
+        "week_to_date": "Diese Woche",
+        "last_week": "Letzte Woche",
+        "month_to_date": "Dieser Monat",
+        "last_month": "Letzter Monat",
+        "quarter_to_date": "Dieses Quartal",
+        "last_quarter": "Letztes Quartal",
+        "year_to_date": "Dieses Jahr",
+        "last_year": "Letztes Jahr",
+        "billing_year_to_date": "Dieses Abrechnungsjahr",
+        "last_billing_year": "Letztes Abrechnungsjahr",
+        "last_7_days": "Letzte 7 Tage, rollierend",
+        "last_30_days": "Letzte 30 Tage, rollierend",
+        "last_365_days": "Letzte 365 Tage, rollierend"
+      }
+    },
+    "comparison": {
+      "options": {
+        "previous_period": "Vorperiode",
+        "previous_year": "Gleicher Zeitraum im Vorjahr",
+        "years_average": "Mittel aller früheren Jahre"
+      }
+    },
+    "output": {
+      "options": {
+        "reference": "Wert des anderen Zeitraums",
+        "change": "Änderung",
+        "change_percent": "Änderung in Prozent"
+      }
+    },
+    "extra": {
+      "options": {
+        "daily_average": "Durchschnitt pro Tag",
+        "highest_day": "Höchster Tag im Zeitraum",
+        "lowest_day": "Niedrigster Tag im Zeitraum",
+        "highest_month": "Höchster Monat im Jahr",
+        "lowest_month": "Niedrigster Monat im Jahr",
+        "record_day": "Rekordtag seit Beginn der Daten",
+        "record_month": "Rekordmonat seit Beginn der Daten"
+      }
+    },
+    "price_mode": {
+      "options": {
+        "none": "Kein Preis",
+        "fixed": "Fester Preis",
+        "entity": "Preis aus einer Entität"
+      }
+    },
+    "changes": {
+      "fields": {
+        "date": {
+          "name": "Datum",
+          "description": "Erster Tag mit der geänderten Anlage."
+        },
+        "note": {
+          "name": "Notiz"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "recorder_not_ready": {
+      "message": "Der Recorder aktualisiert gerade seine Datenbank. Die Einrichtung läuft danach weiter."
+    },
+    "source_missing": {
+      "message": "Für {statistic_id} gibt es keine Langzeitstatistik."
+    },
+    "source_incompatible": {
+      "message": "Art oder Einheit von {statistic_id} haben sich geändert und passen nicht mehr."
+    }
+  },
+  "issues": {
+    "source_missing": {
+      "title": "Die Quelle von {name} fehlt",
+      "description": "Für `{statistic_id}` gibt es keine Langzeitstatistik mehr.\n\nNach einem Gerätewechsel die Integration öffnen, bei **{name}** auf **Neu konfigurieren** gehen und die neue Quelle auswählen. Einstellungen und Entitäts-IDs bleiben erhalten."
+    },
+    "source_incompatible": {
+      "title": "Die Quelle von {name} hat sich geändert",
+      "description": "Art oder Einheit von `{statistic_id}` passen nicht mehr zu den vorhandenen Sensoren.\n\nDie Integration öffnen, bei **{name}** auf **Neu konfigurieren** gehen und eine passende Quelle auswählen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "billing_year_forecast": {
+        "name": "Prognose dieses Abrechnungsjahr"
+      },
+      "billing_year_forecast_cost": {
+        "name": "Prognose dieses Abrechnungsjahr, Geldwert"
+      },
+      "billing_year_to_date": {
+        "name": "Dieses Abrechnungsjahr"
+      },
+      "billing_year_to_date_cost": {
+        "name": "Dieses Abrechnungsjahr, Geldwert"
+      },
+      "billing_year_to_date_daily_average": {
+        "name": "Dieses Abrechnungsjahr, Durchschnitt pro Tag"
+      },
+      "billing_year_to_date_highest_day": {
+        "name": "Dieses Abrechnungsjahr, höchster Tag"
+      },
+      "billing_year_to_date_highest_month": {
+        "name": "Dieses Abrechnungsjahr, höchster Monat"
+      },
+      "billing_year_to_date_lowest_day": {
+        "name": "Dieses Abrechnungsjahr, niedrigster Tag"
+      },
+      "billing_year_to_date_lowest_month": {
+        "name": "Dieses Abrechnungsjahr, niedrigster Monat"
+      },
+      "billing_year_to_date_maximum": {
+        "name": "Dieses Abrechnungsjahr, Maximum"
+      },
+      "billing_year_to_date_minimum": {
+        "name": "Dieses Abrechnungsjahr, Minimum"
+      },
+      "billing_year_to_date_previous_period": {
+        "name": "Dieses Abrechnungsjahr, Vorperiode"
+      },
+      "billing_year_to_date_previous_period_change": {
+        "name": "Dieses Abrechnungsjahr, Änderung zur Vorperiode"
+      },
+      "billing_year_to_date_previous_period_change_percent": {
+        "name": "Dieses Abrechnungsjahr, Änderung zur Vorperiode in Prozent"
+      },
+      "billing_year_to_date_previous_year": {
+        "name": "Dieses Abrechnungsjahr, Vorjahr"
+      },
+      "billing_year_to_date_previous_year_change": {
+        "name": "Dieses Abrechnungsjahr, Änderung zum Vorjahr"
+      },
+      "billing_year_to_date_previous_year_change_percent": {
+        "name": "Dieses Abrechnungsjahr, Änderung zum Vorjahr in Prozent"
+      },
+      "billing_year_to_date_target_percent": {
+        "name": "Dieses Abrechnungsjahr, Ziel erreicht"
+      },
+      "billing_year_to_date_years_average": {
+        "name": "Dieses Abrechnungsjahr, Mehrjahresmittel"
+      },
+      "billing_year_to_date_years_average_change": {
+        "name": "Dieses Abrechnungsjahr, Änderung zum Mehrjahresmittel"
+      },
+      "billing_year_to_date_years_average_change_percent": {
+        "name": "Dieses Abrechnungsjahr, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "last_30_days": {
+        "name": "Letzte 30 Tage"
+      },
+      "last_30_days_cost": {
+        "name": "Letzte 30 Tage, Geldwert"
+      },
+      "last_30_days_daily_average": {
+        "name": "Letzte 30 Tage, Durchschnitt pro Tag"
+      },
+      "last_30_days_highest_day": {
+        "name": "Letzte 30 Tage, höchster Tag"
+      },
+      "last_30_days_highest_month": {
+        "name": "Letzte 30 Tage, höchster Monat"
+      },
+      "last_30_days_lowest_day": {
+        "name": "Letzte 30 Tage, niedrigster Tag"
+      },
+      "last_30_days_lowest_month": {
+        "name": "Letzte 30 Tage, niedrigster Monat"
+      },
+      "last_30_days_maximum": {
+        "name": "Letzte 30 Tage, Maximum"
+      },
+      "last_30_days_minimum": {
+        "name": "Letzte 30 Tage, Minimum"
+      },
+      "last_30_days_previous_period": {
+        "name": "Letzte 30 Tage, Vorperiode"
+      },
+      "last_30_days_previous_period_change": {
+        "name": "Letzte 30 Tage, Änderung zur Vorperiode"
+      },
+      "last_30_days_previous_period_change_percent": {
+        "name": "Letzte 30 Tage, Änderung zur Vorperiode in Prozent"
+      },
+      "last_30_days_previous_year": {
+        "name": "Letzte 30 Tage, Vorjahr"
+      },
+      "last_30_days_previous_year_change": {
+        "name": "Letzte 30 Tage, Änderung zum Vorjahr"
+      },
+      "last_30_days_previous_year_change_percent": {
+        "name": "Letzte 30 Tage, Änderung zum Vorjahr in Prozent"
+      },
+      "last_30_days_target_percent": {
+        "name": "Letzte 30 Tage, Ziel erreicht"
+      },
+      "last_30_days_years_average": {
+        "name": "Letzte 30 Tage, Mehrjahresmittel"
+      },
+      "last_30_days_years_average_change": {
+        "name": "Letzte 30 Tage, Änderung zum Mehrjahresmittel"
+      },
+      "last_30_days_years_average_change_percent": {
+        "name": "Letzte 30 Tage, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "last_365_days": {
+        "name": "Letzte 365 Tage"
+      },
+      "last_365_days_cost": {
+        "name": "Letzte 365 Tage, Geldwert"
+      },
+      "last_365_days_daily_average": {
+        "name": "Letzte 365 Tage, Durchschnitt pro Tag"
+      },
+      "last_365_days_highest_day": {
+        "name": "Letzte 365 Tage, höchster Tag"
+      },
+      "last_365_days_highest_month": {
+        "name": "Letzte 365 Tage, höchster Monat"
+      },
+      "last_365_days_lowest_day": {
+        "name": "Letzte 365 Tage, niedrigster Tag"
+      },
+      "last_365_days_lowest_month": {
+        "name": "Letzte 365 Tage, niedrigster Monat"
+      },
+      "last_365_days_maximum": {
+        "name": "Letzte 365 Tage, Maximum"
+      },
+      "last_365_days_minimum": {
+        "name": "Letzte 365 Tage, Minimum"
+      },
+      "last_365_days_previous_period": {
+        "name": "Letzte 365 Tage, Vorperiode"
+      },
+      "last_365_days_previous_period_change": {
+        "name": "Letzte 365 Tage, Änderung zur Vorperiode"
+      },
+      "last_365_days_previous_period_change_percent": {
+        "name": "Letzte 365 Tage, Änderung zur Vorperiode in Prozent"
+      },
+      "last_365_days_previous_year": {
+        "name": "Letzte 365 Tage, Vorjahr"
+      },
+      "last_365_days_previous_year_change": {
+        "name": "Letzte 365 Tage, Änderung zum Vorjahr"
+      },
+      "last_365_days_previous_year_change_percent": {
+        "name": "Letzte 365 Tage, Änderung zum Vorjahr in Prozent"
+      },
+      "last_365_days_target_percent": {
+        "name": "Letzte 365 Tage, Ziel erreicht"
+      },
+      "last_365_days_years_average": {
+        "name": "Letzte 365 Tage, Mehrjahresmittel"
+      },
+      "last_365_days_years_average_change": {
+        "name": "Letzte 365 Tage, Änderung zum Mehrjahresmittel"
+      },
+      "last_365_days_years_average_change_percent": {
+        "name": "Letzte 365 Tage, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "last_7_days": {
+        "name": "Letzte 7 Tage"
+      },
+      "last_7_days_cost": {
+        "name": "Letzte 7 Tage, Geldwert"
+      },
+      "last_7_days_daily_average": {
+        "name": "Letzte 7 Tage, Durchschnitt pro Tag"
+      },
+      "last_7_days_highest_day": {
+        "name": "Letzte 7 Tage, höchster Tag"
+      },
+      "last_7_days_highest_month": {
+        "name": "Letzte 7 Tage, höchster Monat"
+      },
+      "last_7_days_lowest_day": {
+        "name": "Letzte 7 Tage, niedrigster Tag"
+      },
+      "last_7_days_lowest_month": {
+        "name": "Letzte 7 Tage, niedrigster Monat"
+      },
+      "last_7_days_maximum": {
+        "name": "Letzte 7 Tage, Maximum"
+      },
+      "last_7_days_minimum": {
+        "name": "Letzte 7 Tage, Minimum"
+      },
+      "last_7_days_previous_period": {
+        "name": "Letzte 7 Tage, Vorperiode"
+      },
+      "last_7_days_previous_period_change": {
+        "name": "Letzte 7 Tage, Änderung zur Vorperiode"
+      },
+      "last_7_days_previous_period_change_percent": {
+        "name": "Letzte 7 Tage, Änderung zur Vorperiode in Prozent"
+      },
+      "last_7_days_previous_year": {
+        "name": "Letzte 7 Tage, Vorjahr"
+      },
+      "last_7_days_previous_year_change": {
+        "name": "Letzte 7 Tage, Änderung zum Vorjahr"
+      },
+      "last_7_days_previous_year_change_percent": {
+        "name": "Letzte 7 Tage, Änderung zum Vorjahr in Prozent"
+      },
+      "last_7_days_target_percent": {
+        "name": "Letzte 7 Tage, Ziel erreicht"
+      },
+      "last_7_days_years_average": {
+        "name": "Letzte 7 Tage, Mehrjahresmittel"
+      },
+      "last_7_days_years_average_change": {
+        "name": "Letzte 7 Tage, Änderung zum Mehrjahresmittel"
+      },
+      "last_7_days_years_average_change_percent": {
+        "name": "Letzte 7 Tage, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "last_billing_year": {
+        "name": "Letztes Abrechnungsjahr"
+      },
+      "last_billing_year_cost": {
+        "name": "Letztes Abrechnungsjahr, Geldwert"
+      },
+      "last_billing_year_daily_average": {
+        "name": "Letztes Abrechnungsjahr, Durchschnitt pro Tag"
+      },
+      "last_billing_year_highest_day": {
+        "name": "Letztes Abrechnungsjahr, höchster Tag"
+      },
+      "last_billing_year_highest_month": {
+        "name": "Letztes Abrechnungsjahr, höchster Monat"
+      },
+      "last_billing_year_lowest_day": {
+        "name": "Letztes Abrechnungsjahr, niedrigster Tag"
+      },
+      "last_billing_year_lowest_month": {
+        "name": "Letztes Abrechnungsjahr, niedrigster Monat"
+      },
+      "last_billing_year_maximum": {
+        "name": "Letztes Abrechnungsjahr, Maximum"
+      },
+      "last_billing_year_minimum": {
+        "name": "Letztes Abrechnungsjahr, Minimum"
+      },
+      "last_billing_year_previous_period": {
+        "name": "Letztes Abrechnungsjahr, Vorperiode"
+      },
+      "last_billing_year_previous_period_change": {
+        "name": "Letztes Abrechnungsjahr, Änderung zur Vorperiode"
+      },
+      "last_billing_year_previous_period_change_percent": {
+        "name": "Letztes Abrechnungsjahr, Änderung zur Vorperiode in Prozent"
+      },
+      "last_billing_year_previous_year": {
+        "name": "Letztes Abrechnungsjahr, Vorjahr"
+      },
+      "last_billing_year_previous_year_change": {
+        "name": "Letztes Abrechnungsjahr, Änderung zum Vorjahr"
+      },
+      "last_billing_year_previous_year_change_percent": {
+        "name": "Letztes Abrechnungsjahr, Änderung zum Vorjahr in Prozent"
+      },
+      "last_billing_year_target_percent": {
+        "name": "Letztes Abrechnungsjahr, Ziel erreicht"
+      },
+      "last_billing_year_years_average": {
+        "name": "Letztes Abrechnungsjahr, Mehrjahresmittel"
+      },
+      "last_billing_year_years_average_change": {
+        "name": "Letztes Abrechnungsjahr, Änderung zum Mehrjahresmittel"
+      },
+      "last_billing_year_years_average_change_percent": {
+        "name": "Letztes Abrechnungsjahr, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "last_month": {
+        "name": "Letzter Monat"
+      },
+      "last_month_cost": {
+        "name": "Letzter Monat, Geldwert"
+      },
+      "last_month_daily_average": {
+        "name": "Letzter Monat, Durchschnitt pro Tag"
+      },
+      "last_month_highest_day": {
+        "name": "Letzter Monat, höchster Tag"
+      },
+      "last_month_highest_month": {
+        "name": "Letzter Monat, höchster Monat"
+      },
+      "last_month_lowest_day": {
+        "name": "Letzter Monat, niedrigster Tag"
+      },
+      "last_month_lowest_month": {
+        "name": "Letzter Monat, niedrigster Monat"
+      },
+      "last_month_maximum": {
+        "name": "Letzter Monat, Maximum"
+      },
+      "last_month_minimum": {
+        "name": "Letzter Monat, Minimum"
+      },
+      "last_month_previous_period": {
+        "name": "Letzter Monat, Vorperiode"
+      },
+      "last_month_previous_period_change": {
+        "name": "Letzter Monat, Änderung zur Vorperiode"
+      },
+      "last_month_previous_period_change_percent": {
+        "name": "Letzter Monat, Änderung zur Vorperiode in Prozent"
+      },
+      "last_month_previous_year": {
+        "name": "Letzter Monat, Vorjahr"
+      },
+      "last_month_previous_year_change": {
+        "name": "Letzter Monat, Änderung zum Vorjahr"
+      },
+      "last_month_previous_year_change_percent": {
+        "name": "Letzter Monat, Änderung zum Vorjahr in Prozent"
+      },
+      "last_month_target_percent": {
+        "name": "Letzter Monat, Ziel erreicht"
+      },
+      "last_month_years_average": {
+        "name": "Letzter Monat, Mehrjahresmittel"
+      },
+      "last_month_years_average_change": {
+        "name": "Letzter Monat, Änderung zum Mehrjahresmittel"
+      },
+      "last_month_years_average_change_percent": {
+        "name": "Letzter Monat, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "last_quarter": {
+        "name": "Letztes Quartal"
+      },
+      "last_quarter_cost": {
+        "name": "Letztes Quartal, Geldwert"
+      },
+      "last_quarter_daily_average": {
+        "name": "Letztes Quartal, Durchschnitt pro Tag"
+      },
+      "last_quarter_highest_day": {
+        "name": "Letztes Quartal, höchster Tag"
+      },
+      "last_quarter_highest_month": {
+        "name": "Letztes Quartal, höchster Monat"
+      },
+      "last_quarter_lowest_day": {
+        "name": "Letztes Quartal, niedrigster Tag"
+      },
+      "last_quarter_lowest_month": {
+        "name": "Letztes Quartal, niedrigster Monat"
+      },
+      "last_quarter_maximum": {
+        "name": "Letztes Quartal, Maximum"
+      },
+      "last_quarter_minimum": {
+        "name": "Letztes Quartal, Minimum"
+      },
+      "last_quarter_previous_period": {
+        "name": "Letztes Quartal, Vorperiode"
+      },
+      "last_quarter_previous_period_change": {
+        "name": "Letztes Quartal, Änderung zur Vorperiode"
+      },
+      "last_quarter_previous_period_change_percent": {
+        "name": "Letztes Quartal, Änderung zur Vorperiode in Prozent"
+      },
+      "last_quarter_previous_year": {
+        "name": "Letztes Quartal, Vorjahr"
+      },
+      "last_quarter_previous_year_change": {
+        "name": "Letztes Quartal, Änderung zum Vorjahr"
+      },
+      "last_quarter_previous_year_change_percent": {
+        "name": "Letztes Quartal, Änderung zum Vorjahr in Prozent"
+      },
+      "last_quarter_target_percent": {
+        "name": "Letztes Quartal, Ziel erreicht"
+      },
+      "last_quarter_years_average": {
+        "name": "Letztes Quartal, Mehrjahresmittel"
+      },
+      "last_quarter_years_average_change": {
+        "name": "Letztes Quartal, Änderung zum Mehrjahresmittel"
+      },
+      "last_quarter_years_average_change_percent": {
+        "name": "Letztes Quartal, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "last_week": {
+        "name": "Letzte Woche"
+      },
+      "last_week_cost": {
+        "name": "Letzte Woche, Geldwert"
+      },
+      "last_week_daily_average": {
+        "name": "Letzte Woche, Durchschnitt pro Tag"
+      },
+      "last_week_highest_day": {
+        "name": "Letzte Woche, höchster Tag"
+      },
+      "last_week_highest_month": {
+        "name": "Letzte Woche, höchster Monat"
+      },
+      "last_week_lowest_day": {
+        "name": "Letzte Woche, niedrigster Tag"
+      },
+      "last_week_lowest_month": {
+        "name": "Letzte Woche, niedrigster Monat"
+      },
+      "last_week_maximum": {
+        "name": "Letzte Woche, Maximum"
+      },
+      "last_week_minimum": {
+        "name": "Letzte Woche, Minimum"
+      },
+      "last_week_previous_period": {
+        "name": "Letzte Woche, Vorperiode"
+      },
+      "last_week_previous_period_change": {
+        "name": "Letzte Woche, Änderung zur Vorperiode"
+      },
+      "last_week_previous_period_change_percent": {
+        "name": "Letzte Woche, Änderung zur Vorperiode in Prozent"
+      },
+      "last_week_previous_year": {
+        "name": "Letzte Woche, Vorjahr"
+      },
+      "last_week_previous_year_change": {
+        "name": "Letzte Woche, Änderung zum Vorjahr"
+      },
+      "last_week_previous_year_change_percent": {
+        "name": "Letzte Woche, Änderung zum Vorjahr in Prozent"
+      },
+      "last_week_target_percent": {
+        "name": "Letzte Woche, Ziel erreicht"
+      },
+      "last_week_years_average": {
+        "name": "Letzte Woche, Mehrjahresmittel"
+      },
+      "last_week_years_average_change": {
+        "name": "Letzte Woche, Änderung zum Mehrjahresmittel"
+      },
+      "last_week_years_average_change_percent": {
+        "name": "Letzte Woche, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "last_year": {
+        "name": "Letztes Jahr"
+      },
+      "last_year_cost": {
+        "name": "Letztes Jahr, Geldwert"
+      },
+      "last_year_daily_average": {
+        "name": "Letztes Jahr, Durchschnitt pro Tag"
+      },
+      "last_year_highest_day": {
+        "name": "Letztes Jahr, höchster Tag"
+      },
+      "last_year_highest_month": {
+        "name": "Letztes Jahr, höchster Monat"
+      },
+      "last_year_lowest_day": {
+        "name": "Letztes Jahr, niedrigster Tag"
+      },
+      "last_year_lowest_month": {
+        "name": "Letztes Jahr, niedrigster Monat"
+      },
+      "last_year_maximum": {
+        "name": "Letztes Jahr, Maximum"
+      },
+      "last_year_minimum": {
+        "name": "Letztes Jahr, Minimum"
+      },
+      "last_year_previous_period": {
+        "name": "Letztes Jahr, Vorperiode"
+      },
+      "last_year_previous_period_change": {
+        "name": "Letztes Jahr, Änderung zur Vorperiode"
+      },
+      "last_year_previous_period_change_percent": {
+        "name": "Letztes Jahr, Änderung zur Vorperiode in Prozent"
+      },
+      "last_year_previous_year": {
+        "name": "Letztes Jahr, Vorjahr"
+      },
+      "last_year_previous_year_change": {
+        "name": "Letztes Jahr, Änderung zum Vorjahr"
+      },
+      "last_year_previous_year_change_percent": {
+        "name": "Letztes Jahr, Änderung zum Vorjahr in Prozent"
+      },
+      "last_year_target_percent": {
+        "name": "Letztes Jahr, Ziel erreicht"
+      },
+      "last_year_years_average": {
+        "name": "Letztes Jahr, Mehrjahresmittel"
+      },
+      "last_year_years_average_change": {
+        "name": "Letztes Jahr, Änderung zum Mehrjahresmittel"
+      },
+      "last_year_years_average_change_percent": {
+        "name": "Letztes Jahr, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "month_forecast": {
+        "name": "Prognose dieser Monat"
+      },
+      "month_forecast_cost": {
+        "name": "Prognose dieser Monat, Geldwert"
+      },
+      "month_to_date": {
+        "name": "Dieser Monat"
+      },
+      "month_to_date_cost": {
+        "name": "Dieser Monat, Geldwert"
+      },
+      "month_to_date_daily_average": {
+        "name": "Dieser Monat, Durchschnitt pro Tag"
+      },
+      "month_to_date_highest_day": {
+        "name": "Dieser Monat, höchster Tag"
+      },
+      "month_to_date_highest_month": {
+        "name": "Dieser Monat, höchster Monat"
+      },
+      "month_to_date_lowest_day": {
+        "name": "Dieser Monat, niedrigster Tag"
+      },
+      "month_to_date_lowest_month": {
+        "name": "Dieser Monat, niedrigster Monat"
+      },
+      "month_to_date_maximum": {
+        "name": "Dieser Monat, Maximum"
+      },
+      "month_to_date_minimum": {
+        "name": "Dieser Monat, Minimum"
+      },
+      "month_to_date_previous_period": {
+        "name": "Dieser Monat, Vorperiode"
+      },
+      "month_to_date_previous_period_change": {
+        "name": "Dieser Monat, Änderung zur Vorperiode"
+      },
+      "month_to_date_previous_period_change_percent": {
+        "name": "Dieser Monat, Änderung zur Vorperiode in Prozent"
+      },
+      "month_to_date_previous_year": {
+        "name": "Dieser Monat, Vorjahr"
+      },
+      "month_to_date_previous_year_change": {
+        "name": "Dieser Monat, Änderung zum Vorjahr"
+      },
+      "month_to_date_previous_year_change_percent": {
+        "name": "Dieser Monat, Änderung zum Vorjahr in Prozent"
+      },
+      "month_to_date_target_percent": {
+        "name": "Dieser Monat, Ziel erreicht"
+      },
+      "month_to_date_years_average": {
+        "name": "Dieser Monat, Mehrjahresmittel"
+      },
+      "month_to_date_years_average_change": {
+        "name": "Dieser Monat, Änderung zum Mehrjahresmittel"
+      },
+      "month_to_date_years_average_change_percent": {
+        "name": "Dieser Monat, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "quarter_forecast": {
+        "name": "Prognose dieses Quartal"
+      },
+      "quarter_forecast_cost": {
+        "name": "Prognose dieses Quartal, Geldwert"
+      },
+      "quarter_to_date": {
+        "name": "Dieses Quartal"
+      },
+      "quarter_to_date_cost": {
+        "name": "Dieses Quartal, Geldwert"
+      },
+      "quarter_to_date_daily_average": {
+        "name": "Dieses Quartal, Durchschnitt pro Tag"
+      },
+      "quarter_to_date_highest_day": {
+        "name": "Dieses Quartal, höchster Tag"
+      },
+      "quarter_to_date_highest_month": {
+        "name": "Dieses Quartal, höchster Monat"
+      },
+      "quarter_to_date_lowest_day": {
+        "name": "Dieses Quartal, niedrigster Tag"
+      },
+      "quarter_to_date_lowest_month": {
+        "name": "Dieses Quartal, niedrigster Monat"
+      },
+      "quarter_to_date_maximum": {
+        "name": "Dieses Quartal, Maximum"
+      },
+      "quarter_to_date_minimum": {
+        "name": "Dieses Quartal, Minimum"
+      },
+      "quarter_to_date_previous_period": {
+        "name": "Dieses Quartal, Vorperiode"
+      },
+      "quarter_to_date_previous_period_change": {
+        "name": "Dieses Quartal, Änderung zur Vorperiode"
+      },
+      "quarter_to_date_previous_period_change_percent": {
+        "name": "Dieses Quartal, Änderung zur Vorperiode in Prozent"
+      },
+      "quarter_to_date_previous_year": {
+        "name": "Dieses Quartal, Vorjahr"
+      },
+      "quarter_to_date_previous_year_change": {
+        "name": "Dieses Quartal, Änderung zum Vorjahr"
+      },
+      "quarter_to_date_previous_year_change_percent": {
+        "name": "Dieses Quartal, Änderung zum Vorjahr in Prozent"
+      },
+      "quarter_to_date_target_percent": {
+        "name": "Dieses Quartal, Ziel erreicht"
+      },
+      "quarter_to_date_years_average": {
+        "name": "Dieses Quartal, Mehrjahresmittel"
+      },
+      "quarter_to_date_years_average_change": {
+        "name": "Dieses Quartal, Änderung zum Mehrjahresmittel"
+      },
+      "quarter_to_date_years_average_change_percent": {
+        "name": "Dieses Quartal, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "record_day": {
+        "name": "Rekordtag"
+      },
+      "record_month": {
+        "name": "Rekordmonat"
+      },
+      "today": {
+        "name": "Heute"
+      },
+      "today_cost": {
+        "name": "Heute, Geldwert"
+      },
+      "today_daily_average": {
+        "name": "Heute, Durchschnitt pro Tag"
+      },
+      "today_highest_day": {
+        "name": "Heute, höchster Tag"
+      },
+      "today_highest_month": {
+        "name": "Heute, höchster Monat"
+      },
+      "today_lowest_day": {
+        "name": "Heute, niedrigster Tag"
+      },
+      "today_lowest_month": {
+        "name": "Heute, niedrigster Monat"
+      },
+      "today_maximum": {
+        "name": "Heute, Maximum"
+      },
+      "today_minimum": {
+        "name": "Heute, Minimum"
+      },
+      "today_previous_period": {
+        "name": "Heute, Vorperiode"
+      },
+      "today_previous_period_change": {
+        "name": "Heute, Änderung zur Vorperiode"
+      },
+      "today_previous_period_change_percent": {
+        "name": "Heute, Änderung zur Vorperiode in Prozent"
+      },
+      "today_previous_year": {
+        "name": "Heute, Vorjahr"
+      },
+      "today_previous_year_change": {
+        "name": "Heute, Änderung zum Vorjahr"
+      },
+      "today_previous_year_change_percent": {
+        "name": "Heute, Änderung zum Vorjahr in Prozent"
+      },
+      "today_target_percent": {
+        "name": "Heute, Ziel erreicht"
+      },
+      "today_years_average": {
+        "name": "Heute, Mehrjahresmittel"
+      },
+      "today_years_average_change": {
+        "name": "Heute, Änderung zum Mehrjahresmittel"
+      },
+      "today_years_average_change_percent": {
+        "name": "Heute, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "week_forecast": {
+        "name": "Prognose diese Woche"
+      },
+      "week_forecast_cost": {
+        "name": "Prognose diese Woche, Geldwert"
+      },
+      "week_to_date": {
+        "name": "Diese Woche"
+      },
+      "week_to_date_cost": {
+        "name": "Diese Woche, Geldwert"
+      },
+      "week_to_date_daily_average": {
+        "name": "Diese Woche, Durchschnitt pro Tag"
+      },
+      "week_to_date_highest_day": {
+        "name": "Diese Woche, höchster Tag"
+      },
+      "week_to_date_highest_month": {
+        "name": "Diese Woche, höchster Monat"
+      },
+      "week_to_date_lowest_day": {
+        "name": "Diese Woche, niedrigster Tag"
+      },
+      "week_to_date_lowest_month": {
+        "name": "Diese Woche, niedrigster Monat"
+      },
+      "week_to_date_maximum": {
+        "name": "Diese Woche, Maximum"
+      },
+      "week_to_date_minimum": {
+        "name": "Diese Woche, Minimum"
+      },
+      "week_to_date_previous_period": {
+        "name": "Diese Woche, Vorperiode"
+      },
+      "week_to_date_previous_period_change": {
+        "name": "Diese Woche, Änderung zur Vorperiode"
+      },
+      "week_to_date_previous_period_change_percent": {
+        "name": "Diese Woche, Änderung zur Vorperiode in Prozent"
+      },
+      "week_to_date_previous_year": {
+        "name": "Diese Woche, Vorjahr"
+      },
+      "week_to_date_previous_year_change": {
+        "name": "Diese Woche, Änderung zum Vorjahr"
+      },
+      "week_to_date_previous_year_change_percent": {
+        "name": "Diese Woche, Änderung zum Vorjahr in Prozent"
+      },
+      "week_to_date_target_percent": {
+        "name": "Diese Woche, Ziel erreicht"
+      },
+      "week_to_date_years_average": {
+        "name": "Diese Woche, Mehrjahresmittel"
+      },
+      "week_to_date_years_average_change": {
+        "name": "Diese Woche, Änderung zum Mehrjahresmittel"
+      },
+      "week_to_date_years_average_change_percent": {
+        "name": "Diese Woche, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "year_forecast": {
+        "name": "Prognose dieses Jahr"
+      },
+      "year_forecast_cost": {
+        "name": "Prognose dieses Jahr, Geldwert"
+      },
+      "year_to_date": {
+        "name": "Dieses Jahr"
+      },
+      "year_to_date_cost": {
+        "name": "Dieses Jahr, Geldwert"
+      },
+      "year_to_date_daily_average": {
+        "name": "Dieses Jahr, Durchschnitt pro Tag"
+      },
+      "year_to_date_highest_day": {
+        "name": "Dieses Jahr, höchster Tag"
+      },
+      "year_to_date_highest_month": {
+        "name": "Dieses Jahr, höchster Monat"
+      },
+      "year_to_date_lowest_day": {
+        "name": "Dieses Jahr, niedrigster Tag"
+      },
+      "year_to_date_lowest_month": {
+        "name": "Dieses Jahr, niedrigster Monat"
+      },
+      "year_to_date_maximum": {
+        "name": "Dieses Jahr, Maximum"
+      },
+      "year_to_date_minimum": {
+        "name": "Dieses Jahr, Minimum"
+      },
+      "year_to_date_previous_period": {
+        "name": "Dieses Jahr, Vorperiode"
+      },
+      "year_to_date_previous_period_change": {
+        "name": "Dieses Jahr, Änderung zur Vorperiode"
+      },
+      "year_to_date_previous_period_change_percent": {
+        "name": "Dieses Jahr, Änderung zur Vorperiode in Prozent"
+      },
+      "year_to_date_previous_year": {
+        "name": "Dieses Jahr, Vorjahr"
+      },
+      "year_to_date_previous_year_change": {
+        "name": "Dieses Jahr, Änderung zum Vorjahr"
+      },
+      "year_to_date_previous_year_change_percent": {
+        "name": "Dieses Jahr, Änderung zum Vorjahr in Prozent"
+      },
+      "year_to_date_target_percent": {
+        "name": "Dieses Jahr, Ziel erreicht"
+      },
+      "year_to_date_years_average": {
+        "name": "Dieses Jahr, Mehrjahresmittel"
+      },
+      "year_to_date_years_average_change": {
+        "name": "Dieses Jahr, Änderung zum Mehrjahresmittel"
+      },
+      "year_to_date_years_average_change_percent": {
+        "name": "Dieses Jahr, Änderung zum Mehrjahresmittel in Prozent"
+      },
+      "yesterday": {
+        "name": "Gestern"
+      },
+      "yesterday_cost": {
+        "name": "Gestern, Geldwert"
+      },
+      "yesterday_daily_average": {
+        "name": "Gestern, Durchschnitt pro Tag"
+      },
+      "yesterday_highest_day": {
+        "name": "Gestern, höchster Tag"
+      },
+      "yesterday_highest_month": {
+        "name": "Gestern, höchster Monat"
+      },
+      "yesterday_lowest_day": {
+        "name": "Gestern, niedrigster Tag"
+      },
+      "yesterday_lowest_month": {
+        "name": "Gestern, niedrigster Monat"
+      },
+      "yesterday_maximum": {
+        "name": "Gestern, Maximum"
+      },
+      "yesterday_minimum": {
+        "name": "Gestern, Minimum"
+      },
+      "yesterday_previous_period": {
+        "name": "Gestern, Vorperiode"
+      },
+      "yesterday_previous_period_change": {
+        "name": "Gestern, Änderung zur Vorperiode"
+      },
+      "yesterday_previous_period_change_percent": {
+        "name": "Gestern, Änderung zur Vorperiode in Prozent"
+      },
+      "yesterday_previous_year": {
+        "name": "Gestern, Vorjahr"
+      },
+      "yesterday_previous_year_change": {
+        "name": "Gestern, Änderung zum Vorjahr"
+      },
+      "yesterday_previous_year_change_percent": {
+        "name": "Gestern, Änderung zum Vorjahr in Prozent"
+      },
+      "yesterday_target_percent": {
+        "name": "Gestern, Ziel erreicht"
+      },
+      "yesterday_years_average": {
+        "name": "Gestern, Mehrjahresmittel"
+      },
+      "yesterday_years_average_change": {
+        "name": "Gestern, Änderung zum Mehrjahresmittel"
+      },
+      "yesterday_years_average_change_percent": {
+        "name": "Gestern, Änderung zum Mehrjahresmittel in Prozent"
+      }
+    }
+  }
+}

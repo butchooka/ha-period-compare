@@ -1,0 +1,897 @@
+{
+  "entity": {
+    "sensor": {
+      "billing_year_forecast": {
+        "default": "mdi:crystal-ball"
+      },
+      "billing_year_forecast_cost": {
+        "default": "mdi:cash-clock"
+      },
+      "billing_year_to_date": {
+        "default": "mdi:calendar-range"
+      },
+      "billing_year_to_date_cost": {
+        "default": "mdi:cash"
+      },
+      "billing_year_to_date_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "billing_year_to_date_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "billing_year_to_date_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "billing_year_to_date_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "billing_year_to_date_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "billing_year_to_date_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "billing_year_to_date_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "billing_year_to_date_previous_period": {
+        "default": "mdi:history"
+      },
+      "billing_year_to_date_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "billing_year_to_date_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "billing_year_to_date_previous_year": {
+        "default": "mdi:history"
+      },
+      "billing_year_to_date_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "billing_year_to_date_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "billing_year_to_date_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "billing_year_to_date_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "billing_year_to_date_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "billing_year_to_date_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_30_days": {
+        "default": "mdi:calendar-range"
+      },
+      "last_30_days_cost": {
+        "default": "mdi:cash"
+      },
+      "last_30_days_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "last_30_days_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "last_30_days_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "last_30_days_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "last_30_days_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "last_30_days_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "last_30_days_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "last_30_days_previous_period": {
+        "default": "mdi:history"
+      },
+      "last_30_days_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_30_days_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_30_days_previous_year": {
+        "default": "mdi:history"
+      },
+      "last_30_days_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_30_days_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_30_days_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "last_30_days_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "last_30_days_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_30_days_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_365_days": {
+        "default": "mdi:calendar-range"
+      },
+      "last_365_days_cost": {
+        "default": "mdi:cash"
+      },
+      "last_365_days_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "last_365_days_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "last_365_days_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "last_365_days_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "last_365_days_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "last_365_days_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "last_365_days_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "last_365_days_previous_period": {
+        "default": "mdi:history"
+      },
+      "last_365_days_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_365_days_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_365_days_previous_year": {
+        "default": "mdi:history"
+      },
+      "last_365_days_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_365_days_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_365_days_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "last_365_days_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "last_365_days_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_365_days_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_7_days": {
+        "default": "mdi:calendar-range"
+      },
+      "last_7_days_cost": {
+        "default": "mdi:cash"
+      },
+      "last_7_days_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "last_7_days_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "last_7_days_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "last_7_days_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "last_7_days_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "last_7_days_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "last_7_days_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "last_7_days_previous_period": {
+        "default": "mdi:history"
+      },
+      "last_7_days_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_7_days_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_7_days_previous_year": {
+        "default": "mdi:history"
+      },
+      "last_7_days_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_7_days_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_7_days_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "last_7_days_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "last_7_days_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_7_days_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_billing_year": {
+        "default": "mdi:calendar-range"
+      },
+      "last_billing_year_cost": {
+        "default": "mdi:cash"
+      },
+      "last_billing_year_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "last_billing_year_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "last_billing_year_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "last_billing_year_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "last_billing_year_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "last_billing_year_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "last_billing_year_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "last_billing_year_previous_period": {
+        "default": "mdi:history"
+      },
+      "last_billing_year_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_billing_year_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_billing_year_previous_year": {
+        "default": "mdi:history"
+      },
+      "last_billing_year_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_billing_year_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_billing_year_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "last_billing_year_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "last_billing_year_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_billing_year_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_month": {
+        "default": "mdi:calendar-range"
+      },
+      "last_month_cost": {
+        "default": "mdi:cash"
+      },
+      "last_month_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "last_month_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "last_month_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "last_month_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "last_month_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "last_month_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "last_month_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "last_month_previous_period": {
+        "default": "mdi:history"
+      },
+      "last_month_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_month_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_month_previous_year": {
+        "default": "mdi:history"
+      },
+      "last_month_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_month_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_month_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "last_month_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "last_month_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_month_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_quarter": {
+        "default": "mdi:calendar-range"
+      },
+      "last_quarter_cost": {
+        "default": "mdi:cash"
+      },
+      "last_quarter_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "last_quarter_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "last_quarter_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "last_quarter_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "last_quarter_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "last_quarter_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "last_quarter_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "last_quarter_previous_period": {
+        "default": "mdi:history"
+      },
+      "last_quarter_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_quarter_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_quarter_previous_year": {
+        "default": "mdi:history"
+      },
+      "last_quarter_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_quarter_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_quarter_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "last_quarter_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "last_quarter_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_quarter_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_week": {
+        "default": "mdi:calendar-range"
+      },
+      "last_week_cost": {
+        "default": "mdi:cash"
+      },
+      "last_week_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "last_week_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "last_week_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "last_week_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "last_week_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "last_week_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "last_week_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "last_week_previous_period": {
+        "default": "mdi:history"
+      },
+      "last_week_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_week_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_week_previous_year": {
+        "default": "mdi:history"
+      },
+      "last_week_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_week_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_week_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "last_week_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "last_week_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_week_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_year": {
+        "default": "mdi:calendar-range"
+      },
+      "last_year_cost": {
+        "default": "mdi:cash"
+      },
+      "last_year_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "last_year_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "last_year_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "last_year_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "last_year_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "last_year_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "last_year_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "last_year_previous_period": {
+        "default": "mdi:history"
+      },
+      "last_year_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_year_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_year_previous_year": {
+        "default": "mdi:history"
+      },
+      "last_year_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_year_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "last_year_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "last_year_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "last_year_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "last_year_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "month_forecast": {
+        "default": "mdi:crystal-ball"
+      },
+      "month_forecast_cost": {
+        "default": "mdi:cash-clock"
+      },
+      "month_to_date": {
+        "default": "mdi:calendar-range"
+      },
+      "month_to_date_cost": {
+        "default": "mdi:cash"
+      },
+      "month_to_date_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "month_to_date_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "month_to_date_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "month_to_date_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "month_to_date_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "month_to_date_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "month_to_date_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "month_to_date_previous_period": {
+        "default": "mdi:history"
+      },
+      "month_to_date_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "month_to_date_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "month_to_date_previous_year": {
+        "default": "mdi:history"
+      },
+      "month_to_date_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "month_to_date_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "month_to_date_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "month_to_date_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "month_to_date_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "month_to_date_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "quarter_forecast": {
+        "default": "mdi:crystal-ball"
+      },
+      "quarter_forecast_cost": {
+        "default": "mdi:cash-clock"
+      },
+      "quarter_to_date": {
+        "default": "mdi:calendar-range"
+      },
+      "quarter_to_date_cost": {
+        "default": "mdi:cash"
+      },
+      "quarter_to_date_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "quarter_to_date_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "quarter_to_date_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "quarter_to_date_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "quarter_to_date_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "quarter_to_date_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "quarter_to_date_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "quarter_to_date_previous_period": {
+        "default": "mdi:history"
+      },
+      "quarter_to_date_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "quarter_to_date_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "quarter_to_date_previous_year": {
+        "default": "mdi:history"
+      },
+      "quarter_to_date_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "quarter_to_date_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "quarter_to_date_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "quarter_to_date_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "quarter_to_date_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "quarter_to_date_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "record_day": {
+        "default": "mdi:trophy"
+      },
+      "record_month": {
+        "default": "mdi:trophy"
+      },
+      "today": {
+        "default": "mdi:calendar-range"
+      },
+      "today_cost": {
+        "default": "mdi:cash"
+      },
+      "today_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "today_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "today_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "today_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "today_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "today_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "today_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "today_previous_period": {
+        "default": "mdi:history"
+      },
+      "today_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "today_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "today_previous_year": {
+        "default": "mdi:history"
+      },
+      "today_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "today_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "today_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "today_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "today_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "today_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "week_forecast": {
+        "default": "mdi:crystal-ball"
+      },
+      "week_forecast_cost": {
+        "default": "mdi:cash-clock"
+      },
+      "week_to_date": {
+        "default": "mdi:calendar-range"
+      },
+      "week_to_date_cost": {
+        "default": "mdi:cash"
+      },
+      "week_to_date_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "week_to_date_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "week_to_date_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "week_to_date_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "week_to_date_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "week_to_date_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "week_to_date_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "week_to_date_previous_period": {
+        "default": "mdi:history"
+      },
+      "week_to_date_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "week_to_date_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "week_to_date_previous_year": {
+        "default": "mdi:history"
+      },
+      "week_to_date_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "week_to_date_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "week_to_date_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "week_to_date_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "week_to_date_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "week_to_date_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "year_forecast": {
+        "default": "mdi:crystal-ball"
+      },
+      "year_forecast_cost": {
+        "default": "mdi:cash-clock"
+      },
+      "year_to_date": {
+        "default": "mdi:calendar-range"
+      },
+      "year_to_date_cost": {
+        "default": "mdi:cash"
+      },
+      "year_to_date_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "year_to_date_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "year_to_date_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "year_to_date_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "year_to_date_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "year_to_date_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "year_to_date_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "year_to_date_previous_period": {
+        "default": "mdi:history"
+      },
+      "year_to_date_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "year_to_date_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "year_to_date_previous_year": {
+        "default": "mdi:history"
+      },
+      "year_to_date_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "year_to_date_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "year_to_date_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "year_to_date_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "year_to_date_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "year_to_date_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "yesterday": {
+        "default": "mdi:calendar-range"
+      },
+      "yesterday_cost": {
+        "default": "mdi:cash"
+      },
+      "yesterday_daily_average": {
+        "default": "mdi:calendar-today"
+      },
+      "yesterday_highest_day": {
+        "default": "mdi:trending-up"
+      },
+      "yesterday_highest_month": {
+        "default": "mdi:trending-up"
+      },
+      "yesterday_lowest_day": {
+        "default": "mdi:trending-down"
+      },
+      "yesterday_lowest_month": {
+        "default": "mdi:trending-down"
+      },
+      "yesterday_maximum": {
+        "default": "mdi:arrow-collapse-up"
+      },
+      "yesterday_minimum": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "yesterday_previous_period": {
+        "default": "mdi:history"
+      },
+      "yesterday_previous_period_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "yesterday_previous_period_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "yesterday_previous_year": {
+        "default": "mdi:history"
+      },
+      "yesterday_previous_year_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "yesterday_previous_year_change_percent": {
+        "default": "mdi:percent-outline"
+      },
+      "yesterday_target_percent": {
+        "default": "mdi:bullseye-arrow"
+      },
+      "yesterday_years_average": {
+        "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "yesterday_years_average_change": {
+        "default": "mdi:plus-minus-variant"
+      },
+      "yesterday_years_average_change_percent": {
+        "default": "mdi:percent-outline"
+      }
+    }
+  }
+}

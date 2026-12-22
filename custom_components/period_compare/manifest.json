@@ -1,0 +1,13 @@
+{
+  "domain": "period_compare",
+  "name": "Period Compare",
+  "categories": ["helpers.calculate_value", "energy.meters_monitoring"],
+  "codeowners": ["@butchooka"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/butchooka/ha-period-compare",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/butchooka/ha-period-compare/issues",
+  "version": "0.1.0"
+}
