@@ -14,7 +14,8 @@
 ## Ideen
 
 - Weniger Sensoren je Quelle: Vergleichswerte wahlweise nur als Attribute des Zeitraums
-- Preisliste mit „gültig ab“ statt nur eines festen Preises
+- Hinweis bei der Einrichtung, wenn die Preis-Entität keine Langzeitstatistik hat
+- Preisliste mit „gültig ab“, um einen vergessenen Tarifwechsel nachzutragen
 - Wochenbeginn am Sonntag
 - Mehrere Quellen in einem Durchgang anlegen
 - Vergleich mit einem frei gewählten Zeitraum

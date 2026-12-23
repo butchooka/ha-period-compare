@@ -107,6 +107,17 @@ actions:
 - Ohne vollständige Vorjahresdaten und in den ersten sieben Tagen nach einer Änderung gibt es keine Prognose. Das Attribut `reason` nennt den Grund.
 - Über die Attribute `so_far`, `previous_year_rest` und `factor` lässt sich das Ergebnis von Hand nachrechnen.
 
+### Alte Preise bei einem Tarifwechsel behalten
+
+Ist der Preis ein Zahlen-Helfer, hilft ein Template-Sensor davor. Home Assistant zeichnet dann den Verlauf auf, und frühere Zeiträume behalten ihren damaligen Preis:
+
+1. **Einstellungen** > **Geräte & Dienste** > **Helfer** > **Helfer erstellen** > **Template** > **Sensor** öffnen.
+2. Zustand: `{{ states('input_number.example_price') | float }}`
+3. Maßeinheit: zum Beispiel `EUR/kWh`. Zustandsklasse: **Messung**.
+4. Den neuen Sensor hier als Preis-Entität auswählen.
+
+Den Zahlen-Helfer an dem Tag ändern, ab dem der neue Preis gilt. Für Stunden vor dem ersten aufgezeichneten Preis gilt dieser erste Preis.
+
 ### Sonderfälle
 
 - **Stunden:** Die Sensoren werden einmal je Stunde aktualisiert, sobald die Statistik dieser Stunde vorliegt.
@@ -120,7 +131,7 @@ actions:
 
 - Die laufende Stunde ist nicht enthalten.
 - Statistiken ohne Summe oder Mittelwert, zum Beispiel eine Windrichtung, werden nicht unterstützt.
-- Eine Preis-Entität ohne Langzeitstatistik, zum Beispiel ein Zahlen-Helfer, gilt mit ihrem aktuellen Wert für alle Zeiträume.
+- Eine Preis-Entität ohne Langzeitstatistik, zum Beispiel ein Zahlen-Helfer, gilt mit ihrem aktuellen Wert für alle Zeiträume. [Ein Template-Sensor löst das.](#alte-preise-bei-einem-tarifwechsel-behalten)
 
 ## Lizenz
 

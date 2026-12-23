@@ -276,6 +276,37 @@ async def test_price_entity(instance: HomeAssistant) -> None:
     assert state(hass, "month_forecast_cost") == pytest.approx(cost + (744 - 470) * 0.5)
 
 
+async def test_new_price_keeps_the_past(instance: HomeAssistant) -> None:
+    """Test a tariff change, with a price whose statistics start in between."""
+    hass = instance
+    await import_counter(hass, local(2025), NOW)
+    await import_measurement(
+        hass,
+        local(2026, 5, 6),
+        NOW,
+        lambda t: 0.28 if t.day < 16 else 0.35,
+        statistic_id="sensor.example_price",
+        unit="EUR/kWh",
+        unit_class=None,
+    )
+    hass.states.async_set(
+        "sensor.example_price", "0.35", {"unit_of_measurement": "EUR/kWh"}
+    )
+    await setup_entry(
+        hass,
+        counter_entry(
+            periods=["month_to_date", "last_month"],
+            comparisons=[],
+            price={"mode": "entity", "entity": "sensor.example_price"},
+        ),
+    )
+    # The first recorded price also counts for the time before.
+    assert state(hass, "last_month_cost") == pytest.approx(30 * 24 * 0.28)
+    assert state(hass, "month_to_date_cost") == pytest.approx(
+        15 * 24 * 0.28 + (4 * 24 + 14) * 0.35
+    )
+
+
 async def test_deselected_sensors_are_removed(instance: HomeAssistant) -> None:
     """Test that only the selected sensors exist."""
     hass = instance

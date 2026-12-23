@@ -107,6 +107,17 @@ actions:
 - There is no forecast without complete data of the previous year, or within seven days after a change. The attribute `reason` tells you why.
 - The attributes `so_far`, `previous_year_rest`, and `factor` let you check the result by hand.
 
+### Keep old prices when the tariff changes
+
+If the price is a number helper, wrap it in a template sensor. Home Assistant then records its history, and earlier periods keep their earlier price:
+
+1. Go to **Settings** > **Devices & services** > **Helpers** > **Create helper** > **Template** > **Sensor**.
+2. State: `{{ states('input_number.example_price') | float }}`
+3. Unit: for example `EUR/kWh`. State class: **Measurement**.
+4. Select the new sensor as the price entity here.
+
+Change the number helper on the day the new price starts. Hours before the first recorded price use that first price.
+
 ### Special cases
 
 - **Hours:** the sensors are updated once per hour, as soon as the statistics of that hour exist.
@@ -120,7 +131,7 @@ actions:
 
 - The current hour is not included.
 - Statistics without a sum or an average, such as wind direction, are not supported.
-- A price entity without long-term statistics, such as a number helper, uses its current value for all periods.
+- A price entity without long-term statistics, such as a number helper, uses its current value for all periods. [A template sensor solves this.](#keep-old-prices-when-the-tariff-changes)
 
 ## License
 
