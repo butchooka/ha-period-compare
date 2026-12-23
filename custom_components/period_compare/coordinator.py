@@ -13,6 +13,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CONF_COUNT_JUMPS,
     CONF_DEVICE_CLASS,
     CONF_KIND,
     CONF_STATISTIC_ID,
@@ -20,12 +21,14 @@ from .const import (
     CONF_UNIT_CLASS,
     DOMAIN,
     ISSUE_SOURCE_INCOMPATIBLE,
+    ISSUE_SOURCE_JUMPS,
     ISSUE_SOURCE_MISSING,
     Kind,
     PriceMode,
 )
 from .engine import Calculator, PriceSeries, Reading, earliest_needed
 from .plan import Settings
+from .preview import Preview
 from .price import price_factor
 from .series import HourlySeries
 from .source import SourceReader, UnsupportedSourceError, async_describe
@@ -71,11 +74,21 @@ class PeriodCompareCoordinator(DataUpdateCoordinator[dict[str, Reading]]):
             self.settings.kind,
             entry.data[CONF_UNIT_CLASS],
             self.unit,
+            count_jumps=entry.options.get(CONF_COUNT_JUMPS, False),
         )
         self._series: HourlySeries | None = None
         self._loaded: tuple[date, tzinfo] | None = None
         self._prices: HourlySeries | None = None
         self._prices_loaded: tuple[date, tzinfo] | None = None
+        self._reported: dict[float, float] | None = None
+
+    @property
+    def ignored_hours(self) -> dict[str, float]:
+        """Return start and change of the hours which do not count."""
+        return {
+            dt_util.utc_from_timestamp(start).isoformat(): change
+            for start, change in (self._reported or {}).items()
+        }
 
     @callback
     def async_statistics_generated(self, _event: Event) -> None:
@@ -90,6 +103,7 @@ class PeriodCompareCoordinator(DataUpdateCoordinator[dict[str, Reading]]):
         await self._async_check_source()
         now = dt_util.now()
         series = await self._async_series(now)
+        await self._async_report_jumps(series.ignored)
         calculator = Calculator(
             self.settings, series, now, await self._async_price(now, series)
         )
@@ -130,20 +144,41 @@ class PeriodCompareCoordinator(DataUpdateCoordinator[dict[str, Reading]]):
             or self.hass.states.get(self.statistic_id) is not None
         )
 
-    def _create_issue(self, issue: str) -> None:
-        """Ask the user to choose another source."""
+    def _create_issue(
+        self,
+        issue: str,
+        severity: ir.IssueSeverity = ir.IssueSeverity.ERROR,
+        **placeholders: str,
+    ) -> None:
+        """Tell the user about a problem of the source."""
         ir.async_create_issue(
             self.hass,
             DOMAIN,
             self._issue_id(issue),
             config_entry_id=self.config_entry.entry_id,
             is_fixable=False,
-            severity=ir.IssueSeverity.ERROR,
+            severity=severity,
             translation_key=issue,
             translation_placeholders={
                 "name": self.config_entry.title,
                 "statistic_id": self.statistic_id,
+                **placeholders,
             },
+        )
+
+    async def _async_report_jumps(self, ignored: dict[float, float]) -> None:
+        """List the hours which do not count, so other numbers are no surprise."""
+        if ignored == self._reported:
+            return
+        self._reported = dict(ignored)
+        if not ignored:
+            ir.async_delete_issue(self.hass, DOMAIN, self._issue_id(ISSUE_SOURCE_JUMPS))
+            return
+        preview = await Preview.async_create(self.hass)
+        self._create_issue(
+            ISSUE_SOURCE_JUMPS,
+            ir.IssueSeverity.WARNING,
+            jumps=preview.jumps(ignored, self.unit),
         )
 
     async def _async_series(self, now: datetime) -> HourlySeries:

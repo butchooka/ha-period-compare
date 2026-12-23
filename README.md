@@ -16,6 +16,7 @@ How much solar power did you produce this year, compared with last year until th
 - **Targets** with the percentage reached.
 - **Extremes:** highest and lowest day or month, record day, and record month, each with its date.
 - **Same numbers as the energy dashboard,** because both use the same statistics.
+- **Errors of the source:** if a device loses its total and gets it back later, these impossible jumps do not count. A message lists them.
 - **No growing database:** the sensors have no statistics of their own, and their attributes are not recorded.
 - Set up completely in the user interface, with a preview of all values. English and German.
 
@@ -50,6 +51,7 @@ Go to **Settings** > **Devices & services** > **Helpers** > **Create helper**, a
 | Periods | This and last month, this and last year | Each one becomes a sensor |
 | Compare with | Previous period, previous year | For years, both are the same and only created once |
 | Sensors per comparison | All | Other value, change, change in percent |
+| Count the jumps in the statistics | Off | Only if there are any |
 | Forecast | On | Only for counters |
 | Changes of the installation | None | Date of each change |
 | Additional sensors | None | Averages, extremes, and records |
@@ -109,6 +111,7 @@ actions:
 - **Weeks** start on Monday and are compared with the week 52 weeks earlier, so the weekdays match.
 - **29 February** has no counterpart in other years. A day which does not exist in a shorter month counts as the end of that month.
 - **Data starts later:** if a source did not exist for all of the other period, there is no comparison. The attribute `data_complete` is `false`.
+- **Jumps:** an hour with more than 50 kWh or 20 m³ does not count if it is also at least 20 times larger than every normal hour. After a gap in the data, the average per hour is used. **Settings** > **System** > **Repairs** shows which hours these are.
 - **Corrected statistics** show up after the next night, or when you reload the entry.
 
 ## Known limitations

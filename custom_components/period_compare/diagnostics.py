@@ -17,5 +17,6 @@ async def async_get_config_entry_diagnostics(
         "data": dict(entry.data),
         "options": dict(entry.options),
         "last_update_success": coordinator.last_update_success,
+        "ignored_hours": coordinator.ignored_hours,
         "readings": {key: asdict(item) for key, item in coordinator.data.items()},
     }

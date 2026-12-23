@@ -16,16 +16,18 @@
       },
       "periods": {
         "title": "Zeiträume und Vergleiche",
-        "description": "**{source}**\n\n- Art: {kind}\n- Aktueller Wert: {current}\n- Daten seit: {data_since}\n- Letzter Monat: {last_month}",
+        "description": "**{source}**\n\n- Art: {kind}\n- Aktueller Wert: {current}\n- Daten seit: {data_since}\n- Letzter Monat: {last_month}{hint}",
         "data": {
           "periods": "Zeiträume",
           "comparisons": "Vergleichen mit",
-          "outputs": "Sensoren je Vergleich"
+          "outputs": "Sensoren je Vergleich",
+          "count_jumps": "Sprünge in der Statistik mitzählen"
         },
         "data_description": {
           "periods": "Jeder ausgewählte Zeitraum wird ein Sensor.",
           "comparisons": "Laufende Zeiträume werden bis zum selben Tag und zur selben Stunde verglichen. Bei Jahren ist die Vorperiode das Vorjahr.",
-          "outputs": "Gilt für alle ausgewählten Vergleiche."
+          "outputs": "Gilt für alle ausgewählten Vergleiche.",
+          "count_jumps": "Nur einschalten, wenn die Änderungen oben stimmen, zum Beispiel weil sie nachgetragen wurden."
         }
       },
       "extras": {
@@ -113,16 +115,18 @@
     "step": {
       "init": {
         "title": "Zeiträume und Vergleiche",
-        "description": "**{source}**\n\n- Art: {kind}\n- Aktueller Wert: {current}\n- Daten seit: {data_since}\n- Letzter Monat: {last_month}",
+        "description": "**{source}**\n\n- Art: {kind}\n- Aktueller Wert: {current}\n- Daten seit: {data_since}\n- Letzter Monat: {last_month}{hint}",
         "data": {
           "periods": "Zeiträume",
           "comparisons": "Vergleichen mit",
-          "outputs": "Sensoren je Vergleich"
+          "outputs": "Sensoren je Vergleich",
+          "count_jumps": "Sprünge in der Statistik mitzählen"
         },
         "data_description": {
           "periods": "Jeder ausgewählte Zeitraum wird ein Sensor.",
           "comparisons": "Laufende Zeiträume werden bis zum selben Tag und zur selben Stunde verglichen. Bei Jahren ist die Vorperiode das Vorjahr.",
-          "outputs": "Gilt für alle ausgewählten Vergleiche."
+          "outputs": "Gilt für alle ausgewählten Vergleiche.",
+          "count_jumps": "Nur einschalten, wenn die Änderungen oben stimmen, zum Beispiel weil sie nachgetragen wurden."
         }
       },
       "extras": {
@@ -196,6 +200,11 @@
     }
   },
   "selector": {
+    "hint": {
+      "options": {
+        "jumps": "**Sprünge in der Statistik:** Diese Änderungen können nicht stimmen und zählen nicht mit."
+      }
+    },
     "kind": {
       "options": {
         "sum": "Zähler, die Änderungen werden addiert",
@@ -284,6 +293,10 @@
     "source_incompatible": {
       "title": "Die Quelle von {name} hat sich geändert",
       "description": "Art oder Einheit von `{statistic_id}` passen nicht mehr zu den vorhandenen Sensoren.\n\nDie Integration öffnen, bei **{name}** auf **Neu konfigurieren** gehen und eine passende Quelle auswählen."
+    },
+    "source_jumps": {
+      "title": "Sprünge in der Statistik von {name}",
+      "description": "In der Langzeitstatistik von `{statistic_id}` stehen Änderungen, die nicht stimmen können. Meistens hat ein Gerät seinen Gesamtwert verloren oder später wiederbekommen:\n\n{jumps}\n\n**{name}** zählt diese Stunden nicht mit, das Energie-Dashboard schon. Dauerhaft lässt sich das unter **Einstellungen** > **Werkzeuge** > **Statistik** korrigieren, mit **Summe anpassen**.\n\nStimmen die Werte doch, lassen sie sich über das Zahnrad von **{name}** mitzählen. Sonst kann dieser Hinweis ignoriert werden."
     }
   },
   "entity": {

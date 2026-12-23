@@ -12,12 +12,13 @@ from homeassistant.components.recorder.statistics import (
     statistics_during_period,
 )
 from homeassistant.components.sensor import DEVICE_CLASS_UNITS, SensorDeviceClass
-from homeassistant.const import EntityStateAttribute
+from homeassistant.const import EntityStateAttribute, UnitOfEnergy, UnitOfVolume
 from homeassistant.core import HomeAssistant, valid_entity_id
 from homeassistant.helpers.recorder import get_instance
 from homeassistant.util import dt as dt_util
 
 from .const import Kind
+from .jumps import find_jumps
 from .series import HourlySeries, HourRow
 
 # Used for statistics which do not belong to an entity.
@@ -30,6 +31,12 @@ _DEVICE_CLASS_OF_UNIT_CLASS = {
 
 # Statistics exist since 2021, imported ones can be older.
 _FIRST_YEAR = 2000
+
+# More than any house needs in one hour. Other units have no such limit.
+_HOURLY_LIMITS: dict[str | None, tuple[float, str]] = {
+    "energy": (50, UnitOfEnergy.KILO_WATT_HOUR),
+    "volume": (20, UnitOfVolume.CUBIC_METERS),
+}
 
 
 class UnsupportedSourceError(Exception):
@@ -100,6 +107,15 @@ def _device_class(
     return device_class if unit in DEVICE_CLASS_UNITS.get(device_class, ()) else None
 
 
+def _hourly_limit(unit_class: str | None, unit: str | None) -> float | None:
+    """Return the largest change per hour which can be real."""
+    if unit_class not in _HOURLY_LIMITS:
+        return None
+    limit, limit_unit = _HOURLY_LIMITS[unit_class]
+    converter = UNIT_CLASS_TO_UNIT_CONVERTER[unit_class]
+    return converter.convert(limit, limit_unit, unit)
+
+
 class SourceReader:
     """Read hourly statistics in the database executor."""
 
@@ -110,12 +126,19 @@ class SourceReader:
         kind: Kind,
         unit_class: str | None,
         unit: str | None,
+        *,
+        count_jumps: bool = False,
     ) -> None:
         """Initialize."""
         self._hass = hass
         self._statistic_id = statistic_id
         self._kind = kind
         self._units = {unit_class: unit} if unit_class and unit else None
+        self._limit = (
+            _hourly_limit(unit_class, unit)
+            if kind is Kind.SUM and not count_jumps
+            else None
+        )
 
     async def async_load(
         self, start: datetime | None, end: datetime, zone: tzinfo
@@ -124,12 +147,23 @@ class SourceReader:
         series = HourlySeries(self._kind, zone)
         for chunk_start, chunk_end in _chunks(start, end):
             await self._async_read(series, chunk_start, chunk_end)
+        await self._async_ignore_jumps(series)
         return series
 
     async def async_append(self, series: HourlySeries, end: datetime) -> None:
         """Read the hours which were added since the last time."""
         if series.end is not None:
             await self._async_read(series, dt_util.utc_from_timestamp(series.end), end)
+            await self._async_ignore_jumps(series)
+
+    async def _async_ignore_jumps(self, series: HourlySeries) -> None:
+        """Leave out changes which cannot be real."""
+        if self._limit is not None:
+            series.ignore(
+                await get_instance(self._hass).async_add_executor_job(
+                    find_jumps, series.everything(), self._limit
+                )
+            )
 
     async def _async_read(
         self, series: HourlySeries, start: datetime, end: datetime

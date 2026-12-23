@@ -16,16 +16,18 @@
       },
       "periods": {
         "title": "Periods and comparisons",
-        "description": "**{source}**\n\n- Type: {kind}\n- Current value: {current}\n- Data since: {data_since}\n- Last month: {last_month}",
+        "description": "**{source}**\n\n- Type: {kind}\n- Current value: {current}\n- Data since: {data_since}\n- Last month: {last_month}{hint}",
         "data": {
           "periods": "Periods",
           "comparisons": "Compare with",
-          "outputs": "Sensors per comparison"
+          "outputs": "Sensors per comparison",
+          "count_jumps": "Count the jumps in the statistics"
         },
         "data_description": {
           "periods": "Each selected period becomes a sensor.",
           "comparisons": "Running periods are compared up to the same day and hour. For years, the previous period is the previous year.",
-          "outputs": "Applies to all selected comparisons."
+          "outputs": "Applies to all selected comparisons.",
+          "count_jumps": "Only turn this on if the changes above are correct, for example because they were added later."
         }
       },
       "extras": {
@@ -113,16 +115,18 @@
     "step": {
       "init": {
         "title": "Periods and comparisons",
-        "description": "**{source}**\n\n- Type: {kind}\n- Current value: {current}\n- Data since: {data_since}\n- Last month: {last_month}",
+        "description": "**{source}**\n\n- Type: {kind}\n- Current value: {current}\n- Data since: {data_since}\n- Last month: {last_month}{hint}",
         "data": {
           "periods": "Periods",
           "comparisons": "Compare with",
-          "outputs": "Sensors per comparison"
+          "outputs": "Sensors per comparison",
+          "count_jumps": "Count the jumps in the statistics"
         },
         "data_description": {
           "periods": "Each selected period becomes a sensor.",
           "comparisons": "Running periods are compared up to the same day and hour. For years, the previous period is the previous year.",
-          "outputs": "Applies to all selected comparisons."
+          "outputs": "Applies to all selected comparisons.",
+          "count_jumps": "Only turn this on if the changes above are correct, for example because they were added later."
         }
       },
       "extras": {
@@ -196,6 +200,11 @@
     }
   },
   "selector": {
+    "hint": {
+      "options": {
+        "jumps": "**Jumps in the statistics:** These changes cannot be real and do not count."
+      }
+    },
     "kind": {
       "options": {
         "sum": "Counter, the changes are added up",
@@ -284,6 +293,10 @@
     "source_incompatible": {
       "title": "The source of {name} changed",
       "description": "The type or unit of `{statistic_id}` does not fit the existing sensors any more.\n\nOpen the integration, select **Reconfigure** for **{name}**, and choose a source which fits."
+    },
+    "source_jumps": {
+      "title": "Jumps in the statistics of {name}",
+      "description": "The long-term statistics of `{statistic_id}` contain changes which cannot be real. Usually, a device lost its total or got it back later:\n\n{jumps}\n\n**{name}** does not count these hours, but the energy dashboard does. You can correct them permanently in **Settings** > **Tools** > **Statistics** with **Adjust sum**.\n\nIf the values are correct, you can count them with the gear icon of **{name}**. Otherwise you can ignore this message."
     }
   },
   "entity": {

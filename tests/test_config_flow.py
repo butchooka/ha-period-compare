@@ -69,6 +69,7 @@ async def test_counter(instance: HomeAssistant) -> None:
         "current": "12345.60 kWh",
         "data_since": "2025-01-01",
         "last_month": "720.00 kWh",
+        "hint": "",
     }
 
     result = await submit(hass, result, {"periods": []})

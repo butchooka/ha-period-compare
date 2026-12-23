@@ -17,6 +17,7 @@ CONF_DEVICE_CLASS: Final = "device_class"
 CONF_PERIODS: Final = "periods"
 CONF_COMPARISONS: Final = "comparisons"
 CONF_OUTPUTS: Final = "outputs"
+CONF_COUNT_JUMPS: Final = "count_jumps"
 CONF_EXTRAS: Final = "extras"
 CONF_FORECAST: Final = "forecast"
 CONF_CHANGES: Final = "changes"
@@ -118,3 +119,4 @@ MIN_CHANGE_DAYS: Final = 7
 
 ISSUE_SOURCE_MISSING: Final = "source_missing"
 ISSUE_SOURCE_INCOMPATIBLE: Final = "source_incompatible"
+ISSUE_SOURCE_JUMPS: Final = "source_jumps"

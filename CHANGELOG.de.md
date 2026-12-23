@@ -16,5 +16,6 @@ Erste Version zum Testen, geplant als 0.1.0.
 - Geldwerte aus einem festen Preis oder einer Preis-Entität samt Preisverlauf
 - Zielwerte, Durchschnitt pro Tag, höchste und niedrigste Tage und Monate sowie Rekorde
 - Einrichtung, Optionen und Wechsel der Quelle über die Oberfläche, mit Vorschau aller Werte
+- Unmögliche Sprünge eines Zählers zählen nicht mit, ein Reparaturhinweis listet sie auf
 - Reparaturhinweis, wenn die Quelle fehlt oder nicht mehr passt
 - Deutsch und Englisch

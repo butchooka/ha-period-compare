@@ -41,6 +41,7 @@ from .const import (
     CONF_CHANGE_NOTE,
     CONF_CHANGES,
     CONF_COMPARISONS,
+    CONF_COUNT_JUMPS,
     CONF_DEVICE_CLASS,
     CONF_EXTRAS,
     CONF_FORECAST,
@@ -116,6 +117,9 @@ PERIODS_SCHEMA = probatio.Schema(
 )
 
 
+# This is only a question if there are any.
+JUMPS_FIELD = {probatio.Optional(CONF_COUNT_JUMPS, default=False): BooleanSelector()}
+
 # The frontend has no initial value for a required statistic selector and would show
 # an empty form. So the field is optional, and the step checks that it is filled.
 SOURCE_FIELD = probatio.Optional(CONF_STATISTIC_ID)
@@ -126,6 +130,8 @@ class _SettingsFlow(ConfigEntryBaseFlow):
 
     _source: Source
     _series: HourlySeries
+    # Hours whose change cannot be real
+    _jumps: dict[float, float]
     _options: dict[str, Any]
 
     async def _async_prepare(self, source: Source) -> None:
@@ -137,6 +143,15 @@ class _SettingsFlow(ConfigEntryBaseFlow):
         self._series = await reader.async_load(
             None, dt_util.now(), dt_util.get_default_time_zone()
         )
+        self._jumps = dict(self._series.ignored)
+        self._apply_jumps()
+
+    @callback
+    def _apply_jumps(self) -> None:
+        """Count the jumps or leave them out, as the options say."""
+        self._series.restore()
+        if not self._options.get(CONF_COUNT_JUMPS):
+            self._series.ignore(self._jumps)
 
     async def _async_periods_form(
         self, step_id: str, user_input: dict[str, Any] | None
@@ -146,12 +161,14 @@ class _SettingsFlow(ConfigEntryBaseFlow):
         if user_input is not None:
             if user_input[CONF_PERIODS]:
                 self._options = {**self._options, **user_input}
+                self._apply_jumps()
                 return await self.async_step_extras()
             errors[CONF_PERIODS] = "no_periods"
         return self.async_show_form(
             step_id=step_id,
             data_schema=self.add_suggested_values_to_schema(
-                PERIODS_SCHEMA, user_input or self._options
+                PERIODS_SCHEMA.extend(JUMPS_FIELD) if self._jumps else PERIODS_SCHEMA,
+                user_input or self._options,
             ),
             errors=errors,
             description_placeholders=await self._async_source_placeholders(),
@@ -180,6 +197,7 @@ class _SettingsFlow(ConfigEntryBaseFlow):
                 else preview.nothing
             ),
             "last_month": preview.number(self._series.value(span), source.unit),
+            "hint": preview.hint(self._jumps, source.unit),
         }
 
     async def async_step_extras(
@@ -195,9 +213,15 @@ class _SettingsFlow(ConfigEntryBaseFlow):
             ):
                 errors["base"] = "no_price"
             else:
-                kept = {
+                kept: dict[str, Any] = {
                     key: self._options[key]
-                    for key in (CONF_PERIODS, CONF_COMPARISONS, CONF_OUTPUTS)
+                    for key in (
+                        CONF_PERIODS,
+                        CONF_COMPARISONS,
+                        CONF_OUTPUTS,
+                        CONF_COUNT_JUMPS,
+                    )
+                    if key in self._options
                 }
                 self._options = {**kept, **user_input}
                 return await self.async_step_preview()

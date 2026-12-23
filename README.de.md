@@ -16,6 +16,7 @@ Wie viel Solarstrom gab es dieses Jahr, verglichen mit dem Vorjahr bis zum selbe
 - **Zielwerte** mit Zielerreichung in Prozent.
 - **Extremwerte:** höchster und niedrigster Tag oder Monat, Rekordtag und Rekordmonat, jeweils mit Datum.
 - **Dieselben Zahlen wie das Energie-Dashboard,** weil beide dieselbe Statistik verwenden.
+- **Fehler der Quelle:** Verliert ein Gerät seinen Gesamtwert und bekommt ihn später wieder, zählen diese unmöglichen Sprünge nicht mit. Ein Hinweis nennt sie.
 - **Keine wachsende Datenbank:** Die Sensoren haben keine eigene Statistik, ihre Attribute werden nicht aufgezeichnet.
 - Einrichtung vollständig über die Oberfläche, mit Vorschau aller Werte. Deutsch und Englisch.
 
@@ -50,6 +51,7 @@ Wie viel Solarstrom gab es dieses Jahr, verglichen mit dem Vorjahr bis zum selbe
 | Zeiträume | Dieser und letzter Monat, dieses und letztes Jahr | Jeder wird ein Sensor |
 | Vergleichen mit | Vorperiode, Vorjahr | Bei Jahren ist beides dasselbe und wird nur einmal angelegt |
 | Sensoren je Vergleich | Alle | Anderer Wert, Änderung, Änderung in Prozent |
+| Sprünge in der Statistik mitzählen | Aus | Nur wenn es welche gibt |
 | Prognose | Ein | Nur bei Zählern |
 | Änderungen an der Anlage | Keine | Datum jeder Änderung |
 | Zusätzliche Sensoren | Keine | Durchschnitte, Extremwerte und Rekorde |
@@ -109,6 +111,7 @@ actions:
 - **Wochen** beginnen am Montag und werden mit der Woche 52 Wochen früher verglichen, damit die Wochentage zusammenpassen.
 - **Der 29. Februar** hat in anderen Jahren kein Gegenstück. Ein Tag, den es in einem kürzeren Monat nicht gibt, zählt als dessen Ende.
 - **Daten beginnen später:** Gab es eine Quelle nicht während des ganzen anderen Zeitraums, gibt es keinen Vergleich. Das Attribut `data_complete` ist dann `false`.
+- **Sprünge:** Eine Stunde mit mehr als 50 kWh oder 20 m³ zählt nicht mit, wenn sie außerdem mindestens 20-mal so groß ist wie jede normale Stunde. Nach einer Datenlücke gilt der Durchschnitt je Stunde. Welche Stunden das sind, steht unter **Einstellungen** > **System** > **Reparaturen**.
 - **Korrigierte Statistik** erscheint nach der nächsten Nacht oder nach dem Neuladen des Eintrags.
 
 ## Bekannte Einschränkungen

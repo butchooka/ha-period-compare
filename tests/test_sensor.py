@@ -182,12 +182,12 @@ async def test_corrected_history(
     await setup_entry(hass, counter_entry(periods=["last_month"], comparisons=[]))
     assert state(hass, "last_month") == 720
 
-    get_instance(hass).async_adjust_statistics(COUNTER, local(2026, 4, 10), 80, "kWh")
+    get_instance(hass).async_adjust_statistics(COUNTER, local(2026, 4, 10), 30, "kWh")
     await get_instance(hass).async_block_till_done()
     freezer.move_to(local(2026, 5, 21, 3).replace(second=10))
-    await import_counter(hass, NOW, local(2026, 5, 21, 3), first_sum=total + 80)
+    await import_counter(hass, NOW, local(2026, 5, 21, 3), first_sum=total + 30)
     await new_hour(hass)
-    assert state(hass, "last_month") == 800
+    assert state(hass, "last_month") == 750
 
 
 async def test_new_year(

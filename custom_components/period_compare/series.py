@@ -2,7 +2,7 @@
 
 from array import array
 from bisect import bisect_left
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, tzinfo
 from itertools import pairwise
@@ -57,6 +57,8 @@ class HourlySeries:
         self._days: dict[date, Bucket] = {}
         self._day_end = float("-inf")
         self._day = date.min
+        # Start and change of the hours which do not count
+        self.ignored: dict[float, float] = {}
 
     def __len__(self) -> int:
         """Return the number of hours."""
@@ -87,6 +89,28 @@ class HourlySeries:
             bucket = self._days.setdefault(self._local_day(row.start), Bucket())
             bucket.total += row.value
             bucket.hours += 1
+
+    def ignore(self, changes: Mapping[float, float]) -> None:
+        """Leave out the changes of a counter in some hours."""
+        self._subtract(changes)
+        self.ignored.update(changes)
+
+    def restore(self) -> None:
+        """Count all hours again."""
+        self._subtract({start: -change for start, change in self.ignored.items()})
+        self.ignored.clear()
+
+    def _subtract(self, changes: Mapping[float, float]) -> None:
+        """Change the values of some hours."""
+        if not changes:
+            return
+        removed = 0.0
+        for index, start in enumerate(self._starts, 1):
+            if (change := changes.get(start)) is not None:
+                removed += change
+                day = datetime.fromtimestamp(start, self._zone).date()
+                self._days[day].total -= change
+            self._prefix[index] -= removed
 
     def _local_day(self, start: float) -> date:
         """Return the local day of an hour, looked up only once per day."""

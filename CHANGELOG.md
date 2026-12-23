@@ -16,5 +16,6 @@ First version for testing, planned as 0.1.0.
 - Monetary values from a fixed price or a price entity, including its history
 - Targets, averages per day, highest and lowest days and months, and records
 - Setup, options, and change of the source in the user interface, with a preview of all values
+- Impossible jumps of a counter do not count, and a repair issue lists them
 - Repair issue when the source disappears or no longer fits
 - English and German

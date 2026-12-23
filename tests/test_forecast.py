@@ -57,7 +57,7 @@ def test_first_days_use_two_weeks() -> None:
 
 def test_change_in_the_running_year() -> None:
     """Test new panels in summer: only the days after the change count."""
-    change = date(2026, 6, 28)
+    change = date(2026, 6, 15)
     now = local(2026, 9, 1)
 
     def value(moment: datetime) -> float:
@@ -76,7 +76,7 @@ def test_change_in_the_running_year() -> None:
 
 def test_year_after_the_change() -> None:
     """Test that the previous year is split at the date of the change."""
-    change = date(2026, 6, 28)
+    change = date(2026, 6, 15)
     now = local(2027, 3, 1)
 
     def value(moment: datetime) -> float:
@@ -107,8 +107,8 @@ def test_two_changes() -> None:
 
 def test_change_is_too_recent() -> None:
     """Test that a few days are not enough to judge a new installation."""
-    series = build(local(2025, 1, 1), local(2026, 7, 2), solar)
-    result = make_forecast(series, year(2026), local(2026, 7, 2), [date(2026, 6, 28)])
+    series = build(local(2025, 1, 1), local(2026, 7, 5), solar)
+    result = make_forecast(series, year(2026), local(2026, 7, 5), [date(2026, 7, 1)])
     assert result.value is None
     assert result.reason == "change_too_recent"
 
