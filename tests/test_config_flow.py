@@ -9,6 +9,7 @@ from homeassistant.components.recorder.models import StatisticMeanType
 from homeassistant.config_entries import SOURCE_USER, ConfigFlowResult
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType, InvalidData
+from homeassistant.loader import async_get_config_flows, async_get_integration
 
 from .builders import local
 from .common import (
@@ -46,6 +47,13 @@ async def submit(
 def fields(result: ConfigFlowResult) -> list[str]:
     """Return the names of the fields of a form."""
     return [str(key) for key in result["data_schema"].schema]
+
+
+async def test_not_a_helper(instance: HomeAssistant) -> None:
+    """Test it is an integration, a helper would list every single sensor."""
+    integration = await async_get_integration(instance, DOMAIN)
+    assert integration.integration_type == "service"
+    assert DOMAIN not in await async_get_config_flows(instance, type_filter="helper")
 
 
 async def test_counter(instance: HomeAssistant) -> None:

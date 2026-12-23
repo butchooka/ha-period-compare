@@ -42,7 +42,9 @@ How much solar power did you produce this year, compared with last year until th
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=period_compare)
 
-Go to **Settings** > **Devices & services** > **Helpers** > **Create helper**, and select **Period comparison**. Create one helper per source.
+Go to **Settings** > **Devices & services** > **Add integration**, and select **Period comparison**. Each source becomes an entry of its own, and all its sensors are grouped under one device. They do not show up in the list of helpers.
+
+To add another source, open **Period comparison** in the same place and add an entry.
 
 | Option | Default | Meaning |
 | --- | --- | --- |
@@ -59,7 +61,7 @@ Go to **Settings** > **Devices & services** > **Helpers** > **Create helper**, a
 | Price | None | Fixed or from an entity |
 | Targets | None | One number per period |
 
-You can change everything later with the gear icon. Sensors you deselect are removed. After replacing a device, select **Reconfigure** in the menu of the entry and choose the new source. All entity IDs stay the same.
+You can change everything later: open **Period comparison** under **Devices & services** and select the gear icon of the entry. Sensors you deselect are removed. After replacing a device, select **Reconfigure** in the menu of the entry and choose the new source. All entity IDs stay the same.
 
 ### Entity IDs
 

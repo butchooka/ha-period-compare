@@ -17,5 +17,6 @@ First version for testing, planned as 0.1.0.
 - Targets, averages per day, highest and lowest days and months, and records
 - Setup, options, and change of the source in the user interface, with a preview of all values
 - Impossible jumps of a counter do not count, and a repair issue lists them
+- Listed as an integration with one entry and one device per source, so the sensors do not fill the list of helpers
 - Repair issue when the source disappears or no longer fits
 - English and German

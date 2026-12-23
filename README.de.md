@@ -42,7 +42,9 @@ Wie viel Solarstrom gab es dieses Jahr, verglichen mit dem Vorjahr bis zum selbe
 
 [![Home Assistant öffnen und die Einrichtung starten.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=period_compare)
 
-**Einstellungen** > **Geräte & Dienste** > **Helfer** > **Helfer erstellen** öffnen und **Zeitraumvergleich** wählen. Je Quelle wird ein Helfer angelegt.
+**Einstellungen** > **Geräte & Dienste** > **Integration hinzufügen** öffnen und **Zeitraumvergleich** wählen. Jede Quelle wird ein eigener Eintrag, alle ihre Sensoren liegen gesammelt unter einem Gerät. In der Helferliste erscheinen sie nicht.
+
+Für eine weitere Quelle an derselben Stelle **Zeitraumvergleich** öffnen und einen Eintrag hinzufügen.
 
 | Option | Standard | Bedeutung |
 | --- | --- | --- |
@@ -59,7 +61,7 @@ Wie viel Solarstrom gab es dieses Jahr, verglichen mit dem Vorjahr bis zum selbe
 | Preis | Keiner | Fest oder aus einer Entität |
 | Zielwerte | Keine | Eine Zahl je Zeitraum |
 
-Alles lässt sich später über das Zahnrad ändern. Abgewählte Sensoren werden entfernt. Nach einem Gerätewechsel im Menü des Eintrags **Neu konfigurieren** wählen und die neue Quelle angeben. Alle Entitäts-IDs bleiben gleich.
+Alles lässt sich später ändern: unter **Geräte & Dienste** den **Zeitraumvergleich** öffnen und das Zahnrad des Eintrags wählen. Abgewählte Sensoren werden entfernt. Nach einem Gerätewechsel im Menü des Eintrags **Neu konfigurieren** wählen und die neue Quelle angeben. Alle Entitäts-IDs bleiben gleich.
 
 ### Entitäts-IDs
 

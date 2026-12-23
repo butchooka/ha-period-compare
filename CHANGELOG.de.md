@@ -17,5 +17,6 @@ Erste Version zum Testen, geplant als 0.1.0.
 - Zielwerte, Durchschnitt pro Tag, höchste und niedrigste Tage und Monate sowie Rekorde
 - Einrichtung, Optionen und Wechsel der Quelle über die Oberfläche, mit Vorschau aller Werte
 - Unmögliche Sprünge eines Zählers zählen nicht mit, ein Reparaturhinweis listet sie auf
+- Erscheint als Integration mit einem Eintrag und einem Gerät je Quelle, damit die Sensoren die Helferliste nicht füllen
 - Reparaturhinweis, wenn die Quelle fehlt oder nicht mehr passt
 - Deutsch und Englisch

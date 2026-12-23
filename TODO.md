@@ -13,6 +13,7 @@
 
 ## Ideen
 
+- Weniger Sensoren je Quelle: Vergleichswerte wahlweise nur als Attribute des Zeitraums
 - Preisliste mit „gültig ab“ statt nur eines festen Preises
 - Wochenbeginn am Sonntag
 - Mehrere Quellen in einem Durchgang anlegen
